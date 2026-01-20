@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Earn $ Passively. | Professional Micro-Skill Earning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        --brand-pink: #FF007F;
+        --brand-purple: #8B004B;
+        --pink-glow: rgba(255, 0, 127, 0.3);
+        --brand-gradient: linear-gradient(135deg, #FF007F 0%, #8B004B 100%);
+      }
+      
+      body {
+        font-family: "Georgia Pro", Georgia, serif;
+        background: #f3f4f6;
+        color: #000000;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      body.dark-mode {
+        background: #05070A !important;
+        color: #FFFFFF !important;
+      }
+
+      [class*="text-gray-"] {
+        font-weight: 700 !important;
+      }
+
+      .one-dollar-gradient {
+        background: var(--brand-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        font-weight: 900;
+      }
+
+      .logo-dollar {
+        display: inline-block;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        font-size: 1.15em;
+        line-height: 1;
+        vertical-align: baseline;
+      }
+
+      .logo-dollar:active {
+        transform: scale(1.3) rotate(12deg);
+      }
+
+      .btn-primary {
+        background: var(--brand-gradient);
+        color: #fff;
+        font-weight: 800;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: 0 10px 30px -5px var(--pink-glow);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.1);
+        box-shadow: 0 15px 40px -5px var(--pink-glow);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        transition: all 0.4s ease;
+      }
+
+      .dark-mode .glass-card {
+        background: rgba(255, 255, 255, 0.02);
+        border-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .glass-card:hover {
+        border-color: rgba(255, 0, 127, 0.4);
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .dark-mode .glass-card:hover {
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        will-change: transform, opacity;
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes scrollText {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+      }
+      .animate-scroll {
+        display: inline-block;
+        white-space: nowrap;
+        animation: scrollText 25s linear infinite;
+      }
+
+      @media (max-width: 640px) {
+        .hero-title { font-size: 2.75rem !important; line-height: 1.1; }
+        .hero-subtitle { font-size: 1rem !important; }
+      }
+    </style>
+    <script type="importmap">
+    {
+      "imports": {
+        "recharts": "https://esm.sh/recharts@^3.6.0",
+        "react/": "https://esm.sh/react@^19.2.3/",
+        "react": "https://esm.sh/react@^19.2.3",
+        "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
+        "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script>
+      const observerOptions = { threshold: 0.15 };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+          }
+        });
+      }, observerOptions);
+
+      const setupObserver = () => {
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+      };
+      
+      window.addEventListener('load', setupObserver);
+      const mutationObserver = new MutationObserver(setupObserver);
+      mutationObserver.observe(document.body, { childList: true, subtree: true });
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
