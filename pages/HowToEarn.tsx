@@ -10,10 +10,10 @@ const HowToEarn: React.FC<HowToEarnProps> = ({ isDarkMode }) => {
     <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20 ${isDarkMode ? 'text-white' : 'text-black'}`}>
       <div className="text-center relative">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[#FF007F]/5 blur-[100px] rounded-full pointer-events-none"></div>
-        <h1 className="text-5xl lg:text-8xl font-black mb-6 tracking-tighter uppercase leading-none">
+        <h1 className="text-3xl lg:text-5xl font-black mb-4 tracking-tighter uppercase leading-none">
           Earning <br/> <span className="one-dollar-gradient">Methodology</span>
         </h1>
-        <p className="text-gray-400 max-w-3xl mx-auto text-xl lg:text-2xl font-bold leading-relaxed px-4">
+        <p className="text-gray-400 max-w-2xl mx-auto text-base lg:text-lg font-bold leading-relaxed px-4">
           A multi-tiered protocol designed for consistent micro-wealth generation. 
           Verified by blockchain nodes, accessible to everyone.
         </p>
@@ -34,7 +34,7 @@ const HowToEarn: React.FC<HowToEarnProps> = ({ isDarkMode }) => {
               </div>
             </div>
 
-            <p className="text-gray-400 text-lg lg:text-xl mb-10 leading-relaxed font-bold">
+            <p className="text-gray-400 text-base lg:text-lg mb-8 leading-relaxed font-bold">
               {stream.description} This channel operates on a high-frequency settlement cycle, ensuring that your institutional score increases with every successful validation.
             </p>
 

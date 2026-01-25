@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { User } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js';
-import { doc, getDoc, collection, query, where, getDocs } from 'https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js';
+import { User } from 'firebase/auth';
+import { doc, getDoc, collection, query, where, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 
 interface UserHomepageProps {
@@ -67,7 +67,7 @@ const UserHomepage: React.FC<UserHomepageProps> = ({ isDarkMode, user }) => {
               <span>{userRegion}</span>
             </span>
           </div>
-          <h1 className="text-4xl lg:text-7xl font-black tracking-tighter leading-none">
+          <h1 className="text-3xl lg:text-5xl font-black tracking-tighter leading-none">
             Welcome back, <br/>
             <span className="one-dollar-gradient uppercase">{displayName}</span>
           </h1>
@@ -87,19 +87,19 @@ const UserHomepage: React.FC<UserHomepageProps> = ({ isDarkMode, user }) => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 reveal active" style={{ transitionDelay: '100ms' }}>
         <div className={`glass-card p-10 rounded-[40px] border relative overflow-hidden group shadow-lg`}>
           <p className="text-gray-500 text-[11px] font-black uppercase tracking-[0.3em] mb-4">Total Earning Potential</p>
-          <h3 className="text-5xl font-black one-dollar-gradient mb-2">$0.00</h3>
+          <h3 className="text-3xl font-black one-dollar-gradient mb-2">$0.00</h3>
           <p className="text-xs font-bold text-gray-400">Subscription: {profile?.subscriptionStatus || 'Unknown'}</p>
         </div>
         
         <div className={`glass-card p-10 rounded-[40px] border relative overflow-hidden group shadow-lg`}>
           <p className="text-gray-500 text-[11px] font-black uppercase tracking-[0.3em] mb-4">Active Nodes</p>
-          <h3 className="text-5xl font-black mb-2">01</h3>
+          <h3 className="text-3xl font-black mb-2">01</h3>
           <p className="text-xs font-bold text-gray-400">Primary dashboard node is currently online.</p>
         </div>
 
         <div className={`glass-card p-10 rounded-[40px] border relative overflow-hidden group shadow-lg`}>
           <p className="text-gray-500 text-[11px] font-black uppercase tracking-[0.3em] mb-4">Ecosystem Growth</p>
-          <h3 className="text-5xl font-black text-[#FF007F] mb-2">{downlineCount.toString().padStart(2, '0')}</h3>
+          <h3 className="text-3xl font-black text-[#FF007F] mb-2">{downlineCount.toString().padStart(2, '0')}</h3>
           <p className="text-xs font-bold text-gray-400">Verified members in your downline.</p>
         </div>
       </div>

@@ -31,10 +31,10 @@ const Pricing: React.FC<PricingProps> = ({ isDarkMode, onSubscribe }) => {
   return (
     <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 space-y-16 ${isDarkMode ? 'text-white' : 'text-black'}`}>
       <div className="text-center space-y-6">
-        <h1 className="text-5xl lg:text-8xl font-black tracking-tighter uppercase leading-none">
+        <h1 className="text-3xl lg:text-5xl font-black tracking-tighter uppercase leading-none">
           Power Your <br/> <span className="one-dollar-gradient">Earning Potential</span>
         </h1>
-        <p className="text-gray-400 max-w-2xl mx-auto text-xl font-bold">
+        <p className="text-gray-400 max-w-2xl mx-auto text-base lg:text-lg font-bold">
           Verified Access for Consistent Income
         </p>
       </div>
@@ -45,7 +45,7 @@ const Pricing: React.FC<PricingProps> = ({ isDarkMode, onSubscribe }) => {
           <div className="mb-10">
             <h3 className="text-2xl font-black uppercase tracking-widest text-gray-500 mb-2">Basic</h3>
             <div className="flex items-baseline">
-              <span className="text-6xl font-black tracking-tighter">$1</span>
+              <span className="text-4xl lg:text-5xl font-black tracking-tighter">$1</span>
               <span className="text-gray-400 text-sm font-black uppercase tracking-widest ml-2">/ Year</span>
             </div>
           </div>
@@ -70,7 +70,7 @@ const Pricing: React.FC<PricingProps> = ({ isDarkMode, onSubscribe }) => {
           <div className="mb-10">
             <h3 className="text-2xl font-black uppercase tracking-widest text-[#FF007F] mb-2">Standard</h3>
             <div className="flex items-baseline">
-              <span className="text-6xl font-black tracking-tighter">$10</span>
+              <span className="text-4xl lg:text-5xl font-black tracking-tighter">$10</span>
               <span className="text-gray-400 text-sm font-black uppercase tracking-widest ml-2">/ Year</span>
             </div>
           </div>
@@ -94,7 +94,7 @@ const Pricing: React.FC<PricingProps> = ({ isDarkMode, onSubscribe }) => {
           <div className="mb-10">
             <h3 className="text-2xl font-black uppercase tracking-widest text-gray-500 mb-2">Pro</h3>
             <div className="flex items-baseline">
-              <span className="text-6xl font-black tracking-tighter">$25</span>
+              <span className="text-4xl lg:text-5xl font-black tracking-tighter">$25</span>
               <span className="text-gray-400 text-sm font-black uppercase tracking-widest ml-2">/ Year</span>
             </div>
           </div>

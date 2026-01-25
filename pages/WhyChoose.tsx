@@ -41,11 +41,11 @@ const WhyChoose: React.FC<WhyChooseProps> = ({ isDarkMode }) => {
       {/* Heading: Pink '5' with motion above the title */}
       <div className="text-center pt-10 pb-6 lg:pt-20 lg:pb-12 flex flex-col items-center">
         <div className="mb-2 lg:mb-4 animate-float">
-          <span className="text-8xl lg:text-[200px] font-black leading-none one-dollar-gradient drop-shadow-[0_15px_30px_rgba(255,0,127,0.5)] select-none">
+          <span className="text-6xl lg:text-[120px] font-black leading-none one-dollar-gradient drop-shadow-[0_15px_30px_rgba(255,0,127,0.5)] select-none">
             5
           </span>
         </div>
-        <h1 className="text-3xl lg:text-7xl font-black tracking-tighter uppercase drop-shadow-sm leading-none">
+        <h1 className="text-2xl lg:text-5xl font-black tracking-tighter uppercase drop-shadow-sm leading-none">
           Ways of Earning
         </h1>
         

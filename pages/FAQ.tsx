@@ -33,8 +33,8 @@ const FAQ: React.FC<FAQProps> = ({ isDarkMode }) => {
   return (
     <div className={`max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 ${isDarkMode ? 'text-white' : 'text-black'}`}>
       <div className="text-center mb-16">
-        <h1 className="text-4xl lg:text-6xl font-black mb-6">Common Questions</h1>
-        <p className="text-gray-400 text-xl lg:text-lg px-4">Everything you need to know about ethical earning on our platform.</p>
+        <h1 className="text-3xl lg:text-5xl font-black mb-4">Common Questions</h1>
+        <p className="text-gray-400 text-lg lg:text-base px-4">Everything you need to know about ethical earning on our platform.</p>
       </div>
 
       <div className="space-y-6">
@@ -61,7 +61,7 @@ const FAQ: React.FC<FAQProps> = ({ isDarkMode }) => {
       </div>
 
       <div className={`mt-20 glass p-12 lg:p-10 rounded-[40px] text-center ${isDarkMode ? 'border-white/5 bg-white/5' : 'border-black/5 bg-black/5'} hover:border-brand-yellow/20 transition-all`}>
-        <h3 className="text-3xl lg:text-2xl font-bold mb-4">Still have questions?</h3>
+        <h3 className="text-2xl lg:text-xl font-bold mb-4">Still have questions?</h3>
         <p className="text-gray-400 text-xl lg:text-base mb-10 px-4">Our support team is available 24/7 to assist you with any inquiries.</p>
         <button className={`px-10 py-5 ${isDarkMode ? 'bg-white/5 border-white/10 text-white' : 'bg-black/5 border-black/10 text-black'} border hover:border-brand-yellow/50 font-bold rounded-2xl transition-all text-xl lg:text-base`}>
           Contact Support

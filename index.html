@@ -1,30 +1,35 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>Earn $ Passively. | Professional Micro-Skill Earning</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       :root {
-        --brand-pink: #FF007F;
-        --brand-purple: #8B004B;
+        --brand-pink: #ff007f;
+        --brand-purple: #8b004b;
         --pink-glow: rgba(255, 0, 127, 0.3);
-        --brand-gradient: linear-gradient(135deg, #FF007F 0%, #8B004B 100%);
+        --brand-gradient: linear-gradient(135deg, #ff007f 0%, #8b004b 100%);
       }
-      
+
       body {
         font-family: "Georgia Pro", Georgia, serif;
         background: #f3f4f6;
         color: #000000;
         overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
-        transition: background-color 0.3s ease, color 0.3s ease;
+        transition:
+          background-color 0.3s ease,
+          color 0.3s ease;
       }
 
       body.dark-mode {
-        background: #05070A !important;
-        color: #FFFFFF !important;
+        background: #05070a !important;
+        color: #ffffff !important;
       }
 
       [class*="text-gray-"] {
@@ -34,6 +39,7 @@
       .one-dollar-gradient {
         background: var(--brand-gradient);
         -webkit-background-clip: text;
+        background-clip: text;
         -webkit-text-fill-color: transparent;
         font-weight: 900;
       }
@@ -100,8 +106,12 @@
       }
 
       @keyframes scrollText {
-        0% { transform: translateX(100%); }
-        100% { transform: translateX(-100%); }
+        0% {
+          transform: translateX(100%);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
       }
       .animate-scroll {
         display: inline-block;
@@ -110,43 +120,53 @@
       }
 
       @media (max-width: 640px) {
-        .hero-title { font-size: 2.75rem !important; line-height: 1.1; }
-        .hero-subtitle { font-size: 1rem !important; }
+        .hero-title {
+          font-size: 2rem !important;
+          line-height: 1.1;
+        }
+        .hero-subtitle {
+          font-size: 0.875rem !important;
+        }
       }
     </style>
     <script type="importmap">
-    {
-      "imports": {
-        "recharts": "https://esm.sh/recharts@^3.6.0",
-        "react/": "https://esm.sh/react@^19.2.3/",
-        "react": "https://esm.sh/react@^19.2.3",
-        "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
-        "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+      {
+        "imports": {
+          "recharts": "https://esm.sh/recharts@^3.6.0",
+          "react/": "https://esm.sh/react@^19.2.3/",
+          "react": "https://esm.sh/react@^19.2.3",
+          "react-router-dom": "https://esm.sh/react-router-dom@^7.11.0",
+          "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+        }
       }
-    }
     </script>
-  <link rel="stylesheet" href="/index.css">
-</head>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
   <body>
     <div id="root"></div>
     <script>
       const observerOptions = { threshold: 0.15 };
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
+        entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('active');
+            entry.target.classList.add("active");
           }
         });
       }, observerOptions);
 
       const setupObserver = () => {
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => observer.observe(el));
       };
-      
-      window.addEventListener('load', setupObserver);
+
+      window.addEventListener("load", setupObserver);
       const mutationObserver = new MutationObserver(setupObserver);
-      mutationObserver.observe(document.body, { childList: true, subtree: true });
+      mutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
     </script>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

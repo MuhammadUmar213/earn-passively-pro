@@ -75,7 +75,7 @@ const Home: React.FC<HomeProps> = ({ onSignUpClick, isDarkMode }) => {
   }, []);
 
   return (
-    <div className={`space-y-24 lg:space-y-48 pb-32`}>
+    <div className={`space-y-12 lg:space-y-24 pb-20`}>
       
       {/* Hero Section */}
       <section className={`relative px-6 pt-10 pb-32 min-h-[85vh] flex flex-col items-center justify-center overflow-hidden`}>
@@ -84,13 +84,13 @@ const Home: React.FC<HomeProps> = ({ onSignUpClick, isDarkMode }) => {
           <div className={`absolute inset-0 bg-gradient-to-b ${isDarkMode ? 'from-[#05070A] via-transparent to-[#05070A]' : 'from-transparent via-transparent to-transparent'} z-10`}></div>
         </div>
 
-        <div className="max-w-7xl w-full mx-auto relative z-30 flex flex-col items-center text-center space-y-12">
+        <div className="max-w-5xl w-full mx-auto relative z-30 flex flex-col items-center text-center space-y-8">
           
           <div className="reveal space-y-4 lg:space-y-8">
-            <h1 className={`hero-title ${isDarkMode ? 'text-white' : 'text-black'} font-black text-6xl lg:text-[140px] tracking-tighter leading-[0.85]`}>
-              Earn <span className="one-dollar-gradient logo-dollar">$</span><span className="one-dollar-gradient ml-4 lg:ml-8"> Passively.</span>
+            <h1 className={`hero-title ${isDarkMode ? 'text-white' : 'text-black'} font-black text-4xl lg:text-7xl tracking-tighter leading-[0.85]`}>
+              Earn <span className="one-dollar-gradient logo-dollar">$</span><span className="one-dollar-gradient ml-2 lg:ml-4"> Passively.</span>
             </h1>
-            <div className={`hero-subtitle ${isDarkMode ? 'text-gray-400' : 'text-gray-600'} font-bold text-lg lg:text-3xl max-w-4xl mx-auto tracking-tight px-4 leading-relaxed`}>
+            <div className={`hero-subtitle ${isDarkMode ? 'text-gray-400' : 'text-gray-600'} font-bold text-base lg:text-xl max-w-3xl mx-auto tracking-tight px-4 leading-relaxed`}>
               <span className="one-dollar-gradient">Play, Watch, Complete — Every</span> Action Pays when you
             </div>
           </div>
@@ -98,20 +98,20 @@ const Home: React.FC<HomeProps> = ({ onSignUpClick, isDarkMode }) => {
           <div className="reveal flex flex-col items-center justify-center gap-6 w-full px-6 pt-8">
             <button 
               onClick={() => navigate('/pricing')}
-              className="w-[80%] sm:w-auto px-8 py-4 sm:px-16 sm:py-7 btn-primary rounded-3xl text-sm sm:text-xl font-black active:scale-95 shadow-[0_20px_60px_-15px_rgba(255,0,127,0.4)] whitespace-nowrap"
+              className="w-full sm:w-[320px] h-[56px] sm:h-[72px] btn-primary rounded-[20px] text-sm sm:text-base font-black active:scale-95 shadow-[0_20px_40px_-10px_rgba(255,0,127,0.4)] whitespace-nowrap flex items-center justify-center"
             >
               Subscribe $1
             </button>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6 w-full">
               <button 
                 onClick={() => navigate('/pricing')}
-                className="w-[80%] sm:w-auto px-8 py-4 sm:px-16 sm:py-7 btn-primary rounded-3xl text-sm sm:text-xl font-black active:scale-95 shadow-[0_20px_60px_-15px_rgba(255,0,127,0.4)] whitespace-nowrap"
+                className="w-full sm:w-[320px] h-[56px] sm:h-[72px] btn-primary rounded-[20px] text-sm sm:text-base font-black active:scale-95 shadow-[0_20px_40px_-10px_rgba(255,0,127,0.4)] whitespace-nowrap flex items-center justify-center"
               >
                 Start Earning Now
               </button>
               <Link 
                 to="/why-choose"
-                className={`w-[80%] sm:w-auto px-8 py-4 sm:px-12 sm:py-6 glass-card ${isDarkMode ? 'text-white' : 'text-black'} font-black text-[10.5px] sm:text-lg rounded-3xl ${isDarkMode ? 'border-white/5' : 'border-black/10'} hover:bg-black/5 transition-all text-center flex items-center justify-center whitespace-nowrap`}
+                className={`w-full sm:w-[320px] h-[56px] sm:h-[72px] glass-card ${isDarkMode ? 'text-white' : 'text-black'} font-black text-[10px] sm:text-xs tracking-tight rounded-[20px] ${isDarkMode ? 'border-white/5' : 'border-black/10'} hover:bg-black/5 transition-all text-center flex items-center justify-center whitespace-nowrap overflow-hidden px-4`}
               >
                 Why people choose Earn $ Passively.
               </Link>
@@ -121,30 +121,30 @@ const Home: React.FC<HomeProps> = ({ onSignUpClick, isDarkMode }) => {
       </section>
 
       {/* CTA Conversion Block - With Droplet Animation */}
-      <section className="max-w-7xl mx-auto px-6 relative z-30 pb-20">
+      <section className="max-w-5xl mx-auto px-6 relative z-30 pb-16">
         <div 
           ref={legacyBoxRef}
-          className={`reveal glass-card p-10 lg:p-20 max-w-4xl mx-auto rounded-[40px] lg:rounded-[60px] ${isDarkMode ? 'border-white/5' : 'border-black/5'} text-center flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-br ${isDarkMode ? 'from-[#0D1117] to-[#05070A]' : 'from-white/40 to-gray-50/40'}`}
+          className={`reveal glass-card p-8 lg:p-14 max-w-4xl mx-auto rounded-[30px] lg:rounded-[45px] ${isDarkMode ? 'border-white/5' : 'border-black/5'} text-center flex flex-col items-center justify-center relative overflow-hidden bg-gradient-to-br ${isDarkMode ? 'from-[#0D1117] to-[#05070A]' : 'from-white/40 to-gray-50/40'}`}
         >
           {isLegacyVisible && <DropletAnimation />}
 
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FF007F]/5 blur-[120px] rounded-full -translate-y-1/2 translate-x-1/2"></div>
           
           <div className="relative z-10 flex flex-col items-center justify-center">
-            <h2 className={`text-4xl lg:text-7xl font-black ${isDarkMode ? 'text-white' : 'text-black'} mb-8 tracking-tighter leading-none uppercase`}>
+            <h2 className={`text-3xl lg:text-5xl font-black ${isDarkMode ? 'text-white' : 'text-black'} mb-6 tracking-tighter leading-none uppercase`}>
               Start Your <br/><span className="one-dollar-gradient">Legacy</span>
             </h2>
-            <p className="text-gray-500 text-lg lg:text-2xl mb-12 font-medium max-w-2xl mx-auto leading-relaxed px-4">
+            <p className="text-gray-500 text-base lg:text-lg mb-8 font-medium max-w-2xl mx-auto leading-relaxed px-4">
               The barrier to institutional wealth is gone. <span onClick={() => navigate('/pricing')} className="cursor-pointer font-black border-b-2 border-[#FF007F] hover:text-[#FF007F] transition-colors">Subscribe</span> to Earn $ Passively. today for <span className={`${isDarkMode ? 'text-white' : 'text-black'}`}>$1</span> and activate your global dashboard instantly.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
               <button 
                 onClick={() => navigate('/pricing')}
-                className="w-full sm:w-auto px-16 py-6 btn-primary rounded-[28px] text-xl font-black shadow-[0_20px_60px_-15px_rgba(255,0,127,0.5)] hover:scale-105 active:scale-95 transition-all"
+                className="w-full sm:w-[240px] h-[60px] btn-primary rounded-[20px] text-base font-black shadow-[0_15px_40px_-10px_rgba(255,0,127,0.5)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center"
               >
                 Get Started
               </button>
-              <button className={`w-full sm:w-auto px-10 py-6 glass-card ${isDarkMode ? 'text-white' : 'text-black'} text-lg font-black rounded-[28px] ${isDarkMode ? 'border-white/5' : 'border-black/10'} hover:bg-black/5 transition-all`}>
+              <button className={`w-full sm:w-[240px] h-[60px] glass-card ${isDarkMode ? 'text-white' : 'text-black'} text-sm font-black rounded-[20px] ${isDarkMode ? 'border-white/5' : 'border-black/10'} hover:bg-black/5 transition-all flex items-center justify-center`}>
                 View Full Roadmap
               </button>
             </div>

@@ -66,8 +66,6 @@ const Navbar: React.FC<NavbarProps> = ({ onSignUpClick, onThemeToggle, isDarkMod
 
   return (
     <nav 
-      onMouseMove={triggerControls}
-      onTouchStart={triggerControls}
       className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-700 ease-in-out ${
         isScrolled 
           ? (isDarkMode ? 'bg-[#05070A]/80' : 'bg-white/80') + ' backdrop-blur-xl border-b border-black/5 py-3 shadow-md' 
@@ -78,31 +76,18 @@ const Navbar: React.FC<NavbarProps> = ({ onSignUpClick, onThemeToggle, isDarkMod
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between h-full relative">
         
-        {/* Left: Navigation Buttons (Back) */}
-        <div className="hidden lg:flex w-20 justify-start">
-          <button 
-            onClick={() => window.history.back()}
-            className={`flex-shrink-0 w-12 h-12 rounded-full bg-[#FF007F]/10 flex items-center justify-center text-[#FF007F] hover:bg-[#FF007F]/20 active:scale-90 transition-all duration-300 border border-[#FF007F]/20 shadow-lg ${
-              showControls ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4 pointer-events-none'
-            }`}
-            aria-label="Go Back"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M15 19l-7-7 7-7" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Center: Brand & Tabs */}
-        <div className="flex items-center gap-6 md:gap-8 lg:gap-12 transition-all duration-500 flex-1 justify-center">
+        {/* Main 3-Column Layout */}
+        <div className="flex items-center justify-between w-full gap-4 lg:gap-8 transition-all duration-500">
           
-          <Link to="/" className="flex-shrink-0 flex items-center group">
-            <span className={`text-lg sm:text-xl lg:text-2xl font-black tracking-tighter ${isDarkMode ? 'text-white' : 'text-black'} whitespace-nowrap transition-transform duration-300 group-hover:scale-[1.02]`}>
+          {/* 1. Brand */}
+          <Link to="/" className="flex-shrink-0 flex items-center group z-10">
+            <span className={`text-base sm:text-lg lg:text-xl font-black tracking-tighter ${isDarkMode ? 'text-white' : 'text-black'} whitespace-nowrap transition-transform duration-300 group-hover:scale-[1.02]`}>
               Earn <span className="one-dollar-gradient logo-dollar transition-transform group-hover:rotate-12 group-hover:scale-125">$</span><span className="one-dollar-gradient ml-1"> Passively.</span>
             </span>
           </Link>
 
-          <div className="hidden lg:flex items-center space-x-1">
+          {/* 2. Tabs (Center) */}
+          <div className="hidden lg:flex items-center bg-transparent p-1 rounded-2xl gap-1">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
@@ -110,71 +95,62 @@ const Navbar: React.FC<NavbarProps> = ({ onSignUpClick, onThemeToggle, isDarkMod
                   key={link.path}
                   to={link.path}
                   onClick={(e) => handleLinkClick(e, link)}
-                  className={`relative px-4 py-2 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 rounded-xl flex items-center gap-2 group ${
+                  className={`relative px-5 py-2.5 text-[10px] font-black uppercase tracking-[0.25em] transition-all duration-500 rounded-xl flex items-center gap-2 group whitespace-nowrap ${
                     isActive 
-                      ? (isDarkMode ? 'text-white bg-white/5 shadow-[0_0_15px_rgba(255,127,0,0.15)]' : 'text-black bg-black/5 shadow-sm')
-                      : (isDarkMode ? 'text-gray-500 hover:text-white' : 'text-gray-400 hover:text-black')
-                  } ${link.isLocked ? 'cursor-not-allowed opacity-70' : ''}`}
+                      ? (isDarkMode ? 'text-white bg-white/10' : 'text-black bg-black/5 shadow-sm')
+                      : (isDarkMode ? 'text-gray-500 hover:text-white hover:bg-white/5' : 'text-gray-400 hover:text-black hover:bg-black/[0.03]')
+                  } ${link.isLocked ? 'cursor-not-allowed opacity-60' : ''}`}
                 >
                   <span className="relative z-10">{link.name}</span>
                   {link.isLocked && (
-                    <svg className="w-3.5 h-3.5 text-[#FF007F] animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                    </svg>
+                    <div className="p-1 rounded-md bg-[#FF007F]/10 border border-[#FF007F]/20">
+                      <svg className="w-3 h-3 text-[#FF007F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                      </svg>
+                    </div>
                   )}
-                  {!isActive && !link.isLocked && (
-                    <span className="absolute bottom-1 left-4 right-4 h-[2px] bg-[#FF007F] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center rounded-full"></span>
+                  {isActive && (
+                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-8 h-[2px] bg-[#FF007F] rounded-full shadow-[0_0_8px_#FF007F]"></span>
                   )}
                 </Link>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-4 sm:gap-6">
+          {/* 3. Controls (Right) */}
+          <div className="flex items-center gap-3 sm:gap-5">
             <div 
               onClick={onThemeToggle}
-              className={`relative w-[48px] h-[24px] sm:w-[56px] sm:h-[28px] rounded-full cursor-pointer transition-all duration-500 flex items-center p-0.5 sm:p-1 border flex-shrink-0 ${
-                isDarkMode ? 'bg-[#1A1D23] border-white/10' : 'bg-[#e5e7eb] border-black/10'
+              className={`relative w-[48px] h-[24px] sm:w-[52px] sm:h-[26px] rounded-full cursor-pointer transition-all duration-500 flex items-center p-1 border flex-shrink-0 ${
+                isDarkMode ? 'bg-[#1A1D23] border-white/10' : 'bg-gray-200 border-black/10'
               } hover:scale-105 active:scale-95 shadow-inner`}
               title="Toggle Theme"
             >
               <div 
-                className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full shadow-lg transition-all duration-500 transform flex items-center justify-center bg-gradient-to-br from-[#FF007F] to-[#8B004B] ${
-                  isDarkMode ? 'translate-x-[24px] sm:translate-x-[28px]' : 'translate-x-0'
+                className={`w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-full shadow-lg transition-all duration-500 transform flex items-center justify-center bg-gradient-to-br from-[#FF007F] to-[#8B004B] ${
+                  isDarkMode ? 'translate-x-[22px] sm:translate-x-[24px]' : 'translate-x-0'
                 }`}
               >
-                <span className="text-[8px] sm:text-[10px] text-white font-black">$</span>
+                <span className="text-[8px] text-white font-black">$</span>
               </div>
             </div>
 
             <button 
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className={`w-10 h-10 lg:w-11 lg:h-11 rounded-full flex items-center justify-center transition-all duration-300 active:scale-90 ${
-                isDarkMode ? 'text-white hover:bg-white/10' : 'text-black hover:bg-black/10'
+              className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 active:scale-90 border ${
+                isDarkMode 
+                  ? 'text-white border-white/10 hover:bg-white/10' 
+                  : 'text-black border-black/10 hover:bg-black/5'
               } relative z-[110]`}
               aria-label={isMenuOpen ? "Close Menu" : "Open Menu"}
             >
               <div className="space-y-1.5 flex flex-col items-center">
-                <span className={`block w-6 h-[3px] rounded-full transition-all duration-500 ${isDarkMode ? 'bg-white' : 'bg-black'} ${isMenuOpen ? 'rotate-45 translate-y-[9px]' : ''}`}></span>
-                <span className={`block w-6 h-[3px] rounded-full transition-all duration-300 ${isDarkMode ? 'bg-white' : 'bg-black'} ${isMenuOpen ? 'opacity-0 scale-0' : ''}`}></span>
-                <span className={`block w-6 h-[3px] rounded-full transition-all duration-500 ${isDarkMode ? 'bg-white' : 'bg-black'} ${isMenuOpen ? '-rotate-45 -translate-y-[9px]' : ''}`}></span>
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-500 ${isDarkMode ? 'bg-white' : 'bg-black'} ${isMenuOpen ? 'rotate-45 translate-y-[8px]' : ''}`}></span>
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-300 ${isDarkMode ? 'bg-white' : 'bg-black'} ${isMenuOpen ? 'opacity-0 scale-0' : ''}`}></span>
+                <span className={`block w-5 h-[2px] rounded-full transition-all duration-500 ${isDarkMode ? 'bg-white' : 'bg-black'} ${isMenuOpen ? '-rotate-45 -translate-y-[8px]' : ''}`}></span>
               </div>
             </button>
           </div>
-        </div>
-
-        <div className="hidden lg:flex w-20 justify-end">
-          <button 
-            onClick={() => window.history.forward()}
-            className={`flex-shrink-0 w-12 h-12 rounded-full bg-[#FF007F]/10 flex items-center justify-center text-[#FF007F] hover:bg-[#FF007F]/20 active:scale-90 transition-all duration-300 border border-[#FF007F]/20 shadow-lg ${
-              showControls ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
-            }`}
-            aria-label="Go Forward"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M9 5l7 7-7 7" />
-            </svg>
-          </button>
         </div>
 
         {isMenuOpen && (
@@ -197,7 +173,7 @@ const Navbar: React.FC<NavbarProps> = ({ onSignUpClick, onThemeToggle, isDarkMod
                         to={link.path}
                         onClick={(e) => handleLinkClick(e, link)}
                         style={{ animationDelay: `${idx * 50}ms` }}
-                        className={`group relative text-3xl sm:text-4xl font-black tracking-tighter uppercase transition-all duration-300 flex items-center gap-4 animate-in slide-in-from-right-12 ${
+                        className={`group relative text-2xl sm:text-3xl font-black tracking-tighter uppercase transition-all duration-300 flex items-center gap-4 animate-in slide-in-from-right-12 ${
                           isActive 
                             ? 'one-dollar-gradient' 
                             : (isDarkMode ? 'text-white hover:text-[#FF007F]' : 'text-black hover:text-[#FF007F]')

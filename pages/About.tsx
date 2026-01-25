@@ -10,10 +10,10 @@ const About: React.FC<AboutProps> = ({ isDarkMode }) => {
       
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
         <div className="order-2 lg:order-1">
-          <h1 className="text-4xl lg:text-7xl font-black leading-tight mb-8 lg:mb-8">
+          <h1 className="text-3xl lg:text-5xl font-black leading-tight mb-6 lg:mb-6">
             Empowering the <span className="one-dollar-gradient">Next Billion</span> Earners
           </h1>
-          <p className="text-gray-400 text-xl lg:text-xl leading-relaxed mb-10 lg:mb-10 px-1 font-medium">
+          <p className="text-gray-400 text-lg lg:text-lg leading-relaxed mb-8 lg:mb-8 px-1 font-medium">
             Founded in 2023, 1$Earning was born out of a desire to democratize access to 
             financial growth. We believe that everyone should have a path to prosperity, 
             starting with the smallest possible barrier to entry.
